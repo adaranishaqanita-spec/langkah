@@ -1,0 +1,244 @@
+﻿@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-on-yellow: #23201a;
+
+    --radius-card: 0.625rem;
+}
+
+@theme inline {
+    --color-paper: var(--paper);
+    --color-surface: var(--surface);
+    --color-cream: var(--cream);
+    --color-cream-deep: var(--cream-deep);
+    --color-yellow: var(--yellow);
+    --color-yellow-deep: var(--yellow-deep);
+    --color-yellow-soft: var(--yellow-soft);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-line-soft: var(--line-soft);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+}
+
+:root {
+    color-scheme: light;
+
+    --paper: #fdfbf4;
+    --surface: #ffffff;
+    --cream: #faf3dd;
+    --cream-deep: #f6ebca;
+    --yellow: #f3d25c;
+    --yellow-deep: #eac440;
+    --yellow-soft: #fbf1c9;
+    --ink: #23201a;
+    --ink-soft: #3a362d;
+    --muted: #6e685b;
+    --line: #e7dfcb;
+    --line-soft: #f0e9d8;
+    --success: #2f6f4e;
+    --success-soft: #eaf3ed;
+    --danger: #a23b32;
+    --danger-soft: #faecea;
+    --warning: #8a6414;
+    --warning-soft: #fbf2d9;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --paper: #14120e;
+    --surface: #1d1a14;
+    --cream: #242019;
+    --cream-deep: #2b261d;
+    --yellow: #f0cd5a;
+    --yellow-deep: #d9b64a;
+    --yellow-soft: #352d17;
+    --ink: #f3eee2;
+    --ink-soft: #ddd6c6;
+    --muted: #a8a191;
+    --line: #352f24;
+    --line-soft: #2a251d;
+    --success: #8fd0a8;
+    --success-soft: #1c2b22;
+    --danger: #f09086;
+    --danger-soft: #2f1c19;
+    --warning: #e6c069;
+    --warning-soft: #2f2715;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    ::selection {
+        background: var(--color-yellow);
+        color: var(--color-on-yellow);
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply border-yellow bg-yellow text-on-yellow hover:border-yellow-deep hover:bg-yellow-deep;
+    }
+
+    .btn-dark {
+        @apply border-ink bg-ink text-paper hover:border-ink-soft hover:bg-ink-soft;
+    }
+
+    .btn-outline {
+        @apply border-line bg-surface text-ink hover:border-ink/30 hover:bg-cream;
+    }
+
+    .btn-ghost {
+        @apply border-transparent bg-transparent text-muted hover:bg-cream hover:text-ink;
+    }
+
+    .btn-danger {
+        @apply border-danger/20 bg-danger-soft text-danger hover:border-danger/40;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .btn-block {
+        @apply w-full;
+    }
+
+    .card {
+        @apply rounded-[10px] border border-line bg-surface;
+    }
+
+    .card-pad {
+        @apply p-5 sm:p-6;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .input {
+        @apply block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-yellow/50;
+    }
+
+    .input-error {
+        @apply border-danger/50 focus:border-danger focus:ring-danger/20;
+    }
+
+    .hint {
+        @apply mt-1.5 text-xs leading-relaxed text-muted;
+    }
+
+    .error-text {
+        @apply mt-1.5 text-xs font-medium text-danger;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold;
+    }
+
+    .badge-yellow {
+        @apply border-yellow-deep/40 bg-yellow-soft text-warning;
+    }
+
+    .badge-green {
+        @apply border-success/20 bg-success-soft text-success;
+    }
+
+    .badge-red {
+        @apply border-danger/20 bg-danger-soft text-danger;
+    }
+
+    .badge-neutral {
+        @apply border-line bg-paper text-muted;
+    }
+
+    .sidebar-link {
+        @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 hover:bg-cream hover:text-ink;
+    }
+
+    .sidebar-link.is-active {
+        @apply bg-yellow-soft font-semibold text-ink;
+    }
+
+    .sidebar-link svg {
+        @apply h-[18px] w-[18px] shrink-0;
+    }
+
+    .section-label {
+        @apply text-[11px] font-bold uppercase tracking-[0.14em] text-muted;
+    }
+
+    .table {
+        @apply w-full border-collapse text-left text-sm;
+    }
+
+    .table th {
+        @apply border-b border-line px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted;
+    }
+
+    .table td {
+        @apply border-b border-line-soft px-4 py-3.5 align-middle text-ink;
+    }
+
+    .table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .table tbody tr:hover {
+        @apply bg-paper/70;
+    }
+
+    .progress {
+        @apply h-1.5 w-full overflow-hidden rounded-full bg-line-soft;
+    }
+
+    .progress > span {
+        @apply block h-full rounded-full bg-yellow-deep;
+    }
+
+    .page-title {
+        @apply text-2xl font-bold tracking-tight text-ink sm:text-[28px];
+    }
+
+    .page-subtitle {
+        @apply mt-1.5 max-w-2xl text-sm leading-relaxed text-muted;
+    }
+
+    .empty-state {
+        @apply rounded-[10px] border border-dashed border-line bg-paper px-6 py-10 text-center;
+    }
+
+    .avatar {
+        @apply flex items-center justify-center overflow-hidden rounded-lg bg-yellow-soft font-semibold text-ink;
+    }
+
+    .link {
+        @apply font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink;
+    }
+}
